@@ -1,14 +1,28 @@
 Attheme-js is a little framework for working with .attheme files in JS.
 # What it supports
-- Signed ints as values of variables are supported;
-- HEX shorthand (`#rrggbb` and `#aarrggbb`) as values of variables are supported;
-- Images as a chat wallpaper are supported.
+- Signed ints as values of variables;
+- HEX shorthand (`#rrggbb` and `#aarrggbb`) as values of variables;
+- Images as a chat wallpaper.
+# Installing
+For using with node.js, just run
+```
+npm install attheme-js
+```
+You can also download the script from the “Releases” tab
+## In Node.js
+```js
+const Attheme = require("attheme-js");
+```
+## In browsers
+```html
+<script src="path/to/attheme.min.js"></script>
+```
 # Usage
 ```js
 // creating a theme
 let themeContent =
-        "windowBackgroundWhite=#e8f5e9\n" +
-        "actionBarDefault=-11751600";
+      `windowBackgroundWhite=#e8f5e9
+       actionBarDefault=-11751600`;
 const theme = new Attheme(themeContent);
 
 // changing its content
