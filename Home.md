@@ -41,5 +41,5 @@ themeContent = theme.asText();
 # Documentation
 See the documentation [here](wiki/documentation).
 # Helpful stuff
-- [Reading an .attheme file properly in browsers](wiki/Reading-a-theme's-content-properly-in-browsers)
+- [Reading an .attheme file properly in browsers](wiki/reading-a-theme-file-properly-in-browsers)
 - [Default values of variables](wiki/default-values-of-variables)
