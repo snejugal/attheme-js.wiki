@@ -39,6 +39,7 @@ themeContent = theme.asText();
 ```
 
 # Documentation
-See the documentation [here](/SnejUgal/attheme-js/wiki/documentation).
+See the documentation [here](wiki/documentation).
 # Helpful stuff
-See stuff like correct file reading [here](/SnejUgal/attheme-js/wiki/helpful-stuff).
+- [Reading an .attheme file properly in browsers](wiki/Reading-a-theme's-content-properly-in-browsers)
+- [Default values of variables](wiki/default-values-of-variables)

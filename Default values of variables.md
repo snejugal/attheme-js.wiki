@@ -2,7 +2,7 @@ In some cases, you may need defaults values of variables to make some features. 
 
 # Installing
 ```
-npm install attheme-defaults
+npm install attheme-default-values
 ```
 or download the file from the “Release” section.
 
