@@ -19,8 +19,8 @@ const readFile = (file) => {
       let content = "";
 
       for (let i = 0; i < length; i += CHUNK_SIZE) {
-        let slice = chars.subarray(i, Math.min(i + CUNK_SIZE, length));
-        content += String.fromCharCode.apply(null, slice);
+        let slice = chars.subarray(i, Math.min(i + CHUNK_SIZE, length));
+        content += String.fromCharCode(...slice);
       }
 
       resolve(contents);
@@ -28,6 +28,6 @@ const readFile = (file) => {
     reader.onerror = () => reject(new Error("Couldn't read the file"));
 
     reader.readAsArrayBuffer(file);
-  }
+  });
 }
 ```
