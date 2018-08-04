@@ -1,6 +1,6 @@
 ## Introduction
 
-API of `attheme-js@2.0.0` was designed to prevent any invalid themes. With this
+`attheme-js@2.0.0`'s API was designed to prevent any invalid themes. With this
 in mind, it checks everything that methods receive, and throws if any parameter
 is invalid. For instance, it checks that colors have `red`, `green`, `blue` and
 `alpha`, and that they have only those channels. It also checks that that the
