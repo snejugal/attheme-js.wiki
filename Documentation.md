@@ -3,7 +3,7 @@
 API of `attheme-js@2.0.0` was designed to prevent any invalid themes. With this
 in mind, it checks everything that methods receive, and throws if any parameter
 is invalid. For instance, it checks that colors have `red`, `green`, `blue` and
-`alpha`, and that they have olny those channels. It also checks that that the
+`alpha`, and that they have only those channels. It also checks that that the
 values are integers and that they're in the range [0, 255].
 
 Also, `attheme-js` copies all color values before setting them in the theme or
