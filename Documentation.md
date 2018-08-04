@@ -264,7 +264,7 @@ won't spoil, which is a common mistake.
 const input = document.querySelector(`[name="theme"]`);
 
 input.addEventListener(`change`, async () => {
-  for (const file of [...input.files]) {
+  for (const file of input.files) {
     const theme = await fromTheme(file);
 
     // ...
