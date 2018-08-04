@@ -1,45 +1,49 @@
-Attheme-js is a little framework for working with .attheme files in JS.
-# What it supports
-- Signed ints as values of variables;
-- HEX shorthand (`#rrggbb` and `#aarrggbb`) as values of variables;
-- Images as a chat wallpaper.
-# Installing
-For using with node.js, just run
+`attheme-js` is a package for working with .attheme files in JavaScript. It
+fully supports the .attheme format.
+
+## Installing
+
+```bash
+npm install --save attheme-js
 ```
-npm install attheme-js
-```
-You can also download the script from the “Releases” tab
-## In Node.js
+
+## Usage
+
 ```js
-const Attheme = require("attheme-js");
-```
-## In browsers
-```html
-<script src="path/to/attheme.min.js"></script>
-```
-# Usage
-```js
-// creating a theme
-let themeContent =
-      `windowBackgroundWhite=#e8f5e9
-       actionBarDefault=-11751600`;
-const theme = new Attheme(themeContent);
+import Attheme from "attheme-js";
 
-// changing its content
-theme.chat_outBubble = {
-  red: 76,
-  green: 175,
-  blue: 80,
-  alpha: 192
-};
-theme.windowBackgroundGray.green = 230;
+const theme = new Attheme(`
+divider=#000000
+checkbox=-1
 
-// getting the theme's content as text
-themeContent = theme.asText();
+WPS
+Pretend there is a cats wallpaper here
+WPE
+`);
+
+console.log(theme.getVariable(`divider`)); // { red: 0, green: 0, blue: 0, alpha: 255 }
+theme.setVariable(`checkbox`, {
+  red: 255,
+  green: 146,
+  blue: 13,
+  alpha: 7,
+});
+console.log(theme.getVariable(`checkbox`)); // { red: 255, green: 146, blue: 13, alpha: 7 }
+
+console.log(theme.getWallpaper()); // Pretend there is a cats wallpaper here
+
+console.log(String(theme)); /*
+divider=#ff000000
+checkbox=#ffffffff
+
+WPS
+Pretend there is a cats wallpaper here
+WPE
+
+*/
 ```
 
-# Documentation
-See the documentation [here](wiki/documentation).
-# Helpful stuff
-- [Reading an .attheme file properly in browsers](wiki/reading-a-theme-file-properly-in-browsers)
-- [Default values of variables](wiki/default-values-of-variables)
+For API documentation and tools `attheme-js` provides out of the box, please see [the documentation section on our Wiki][documentation].
+
+[documentation]: https://github.com/SnejUgal/attheme-js/wiki/Documentation
+[migration]: https://github.com/SnejUgal/attheme-js/wiki/Migration
