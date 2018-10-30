@@ -43,13 +43,18 @@ Fortunately, we provide a tool for converting a plain object to a map:
 
 ```ts
 import Attheme from "attheme-js";
-import defaultValues from "attheme-js/defaultValues";
+import defaultValues from "attheme-default-values";
 import objectToMap from "attheme-js/lib/tools/objectToMap";
 
 const theme = new Attheme(null, {
   defaultValues: objectToMap(defaultValues),
 });
 ```
+
+Note that `attheme-default-values` has been deprecated. Now you should use
+`attheme-js/defaultThemes/default`, which exports the default theme already as
+a map. We also provide `blue` and `dark` themes which are Telegram's default
+Blue and Dark themes.
 
 ## Working with the theme
 
