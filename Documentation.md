@@ -167,6 +167,30 @@ const theme = new Attheme(/* ... */);
 fs.writeFile(`theme.attheme`, theme.toString(`hex`)); // Uses HEX
 ```
 
+## `defaultThemes/default`
+
+```ts
+import defaultValues from "attheme-js/lib/defaultThemes/default";
+```
+
+Provides the default theme's variable values.
+
+## `defaultThemes/blue`
+
+```ts
+import blue from "attheme-js/lib/defaultThemes/blue";
+```
+
+Provides the default Blue theme's variable values.
+
+## `defaultThemes/dark`
+
+```ts
+import dark from "attheme-js/lib/defaultThemes/dark";
+```
+
+Provides the default Dark theme's variable values.
+
 ## `tools/objectToMap`
 
 ```ts
