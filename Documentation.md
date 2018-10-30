@@ -21,13 +21,19 @@ Here's a list of submodules of `attheme-js` you can use.
 - attheme-js/lib/
   - [index](#attheme-js)
   - [types.d.ts](#types)
+  - defaultThemes/
+    - [default](#defaultthemesdefault)
+    - [blue](#defaultthemesblue)
+    - [dark](#defaultthemesdark)
   - tools/
     - [objectToMap](#toolsobjecttomap)
     - [themeToObject](#toolsthemetoobject)
     - node/
       - [fromFile](#toolsnodefromfile)
+      - [toFile](#toolsnodetofile)
     - browser/
       - [fromFile](#toolsbrowserfromfile)
+      - [toBlob](#toolsbrowsertoblob)
 
 Submodules in the `tools` directory are not used by `attheme-js` and are
 intended to simplify some work you may face.
@@ -93,20 +99,20 @@ Deletes the wallpaper from the theme.
 > files, the image wallpaper is stored separately from the color value of
 > `chat_wallpaper`.
 
-### `Attheme#getVariable(variable: string): Color | null`
+### `Attheme#get(variable: string): Color | null`
 
 Returns a *copy* of the value of `variable`. If it's defined in the theme, then
 `null` is returned.
 
-### `Attheme#setVariable(variable: string, value: Color): void`
+### `Attheme#set(variable: string, value: Color): void`
 
 Sets a *copy* of `value` as the value of `variable`.
 
-### `Attheme#hasVariable(variable: string): boolean`
+### `Attheme#has(variable: string): boolean`
 
 Returns a boolean whether the theme has `variable`.
 
-### `Attheme#deleteVariable(variable: string): void`
+### `Attheme#delete(variable: string): void`
 
 Deletes the `variable` in the theme.
 
@@ -145,7 +151,7 @@ const variablesCopy = new Map(theme);
 console.log(variabliesCopy.entries().next()); // [variable name, its value]
 ```
 
-### `Attheme#toString(colorSignature: ColorSignature = "hex"): string`
+### `Attheme#toString(colorSignature: ColorSignature = "int"): string`
 
 Serializes the theme to the .attheme type.
 
@@ -158,7 +164,7 @@ fs.writeFile(`theme.attheme`, String(theme));
 
 ```ts
 const theme = new Attheme(/* ... */);
-fs.writeFile(`theme.attheme`, theme.toString(`int`)); // Uses Java Integers
+fs.writeFile(`theme.attheme`, theme.toString(`hex`)); // Uses HEX
 ```
 
 ## `tools/objectToMap`
@@ -244,6 +250,27 @@ fromFile(themePath)
   });
 ```
 
+## `tools/node/toFile`
+
+```ts
+import fromFile from "attheme-js/lib/tools/node/fromFile";
+```
+
+### `toFile(theme: Attheme, path: string, colorSignature?: ColorSignature): Promise<void>`
+
+Asynchronously writes the theme to the file at `path`.
+
+#### Examples of `node/to`
+
+```ts
+const theme = new Attheme(null, {
+  defaultValues,
+});
+
+toFile(theme, `The best most coolest theme.attheme`)
+  .then(() => console.log(`Saved the theme!`));
+```
+
 ## `tools/browser/fromFile`
 
 ```ts
@@ -270,4 +297,29 @@ input.addEventListener(`change`, async () => {
     // ...
   }
 });
+```
+
+## `tools/browser/toBlob`
+
+```ts
+import toBlob from "attheme-js/lib/tools/browser/toBlob";
+```
+
+### `toBlob(theme: Attheme, name: string, colorSignature?: ColorSignature): string`
+
+Serializes the theme and generates a `Blob` which you can use to download the
+theme.
+
+#### Examples of `browser/toBlob`
+
+```ts
+const theme = new Attheme(null, {
+  defaultValues,
+});
+
+const link = document.createElement(`a`);
+
+link.href = toBlob(theme, `The best theme ever`);
+link.click();
+link.remove();
 ```
