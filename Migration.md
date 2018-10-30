@@ -42,8 +42,8 @@ new Attheme(null, {
 Fortunately, we provide a tool for converting a plain object to a map:
 
 ```ts
-import defaultValues from "attheme-default-values";
 import Attheme from "attheme-js";
+import defaultValues from "attheme-js/defaultValues";
 import objectToMap from "attheme-js/lib/tools/objectToMap";
 
 const theme = new Attheme(null, {
@@ -54,17 +54,17 @@ const theme = new Attheme(null, {
 ## Working with the theme
 
 Since `v2.0.0`, variables are stored a different way. For getting variables, use
-`Attheme#getVariable`:
+`Attheme#get`:
 
 ```ts
 const theme = new Attheme(/* ... */);
-const dividerColor = theme.getVariable(`divider`);
+const dividerColor = theme.get(`divider`);
 ```
 
-To set a variable, use `Attheme#setVariable`:
+To set a variable, use `Attheme#set`:
 
 ```ts
-theme.setVariable(`checkbox`, {
+theme.set(`checkbox`, {
   red: 0,
   green: 0,
   blue: 0,
@@ -72,19 +72,19 @@ theme.setVariable(`checkbox`, {
 });
 ```
 
-To check whether the theme has a variable, use `Attheme#hasVariable`:
+To check whether the theme has a variable, use `Attheme#has`:
 
 ```ts
-if (theme.hasVariable(`dialogBackground`)) {
+if (theme.has(`dialogBackground`)) {
   // ...
 }
 ```
 
-To delete a variable, use `Attheme#deleteVariable`:
+To delete a variable, use `Attheme#delete`:
 
 ```ts
-theme.deleteVariable(`chat_wallpaper`);
-console.log(theme.hasVariable(`chat_wallpaper`)); // false
+theme.delete(`chat_wallpaper`);
+console.log(theme.has(`chat_wallpaper`)); // false
 ```
 
 For iterating over the theme, use `for of`:
@@ -95,9 +95,9 @@ for (const [variable, color] of theme) {
 }
 ```
 
-Note that `Attheme#getVariable` and `Attheme#@@iterator` return *copies* of
-colors. Thus, you need to call `Attheme#setVariable` to update the color.
-Note that `Attheme#setVariable` also *copies* the passed color before setting it
+Note that `Attheme#get` and `Attheme#@@iterator` return *copies* of
+colors. Thus, you need to call `Attheme#set` to update the color.
+Note that `Attheme#set` also *copies* the passed color before setting it
 to the theme.
 
 You can use `Attheme#getVariablesList` to get an array of set variables and
