@@ -20,14 +20,14 @@ Here's a list of submodules of `attheme-js` you can use.
 
 - attheme-js/lib/
   - [index](#attheme-js)
-  - [types.d.ts](#Types)
+  - [types.d.ts](#types)
   - tools/
-    - [objectToMap](#tools/objectToMap)
-    - [themeToObject](#tools/themeToObject)
+    - [objectToMap](#toolsobjecttomap)
+    - [themeToObject](#toolsthemetoobject)
     - node/
-      - [fromFile](#tools/node/fromFile)
+      - [fromFile](#toolsnodefromfile)
     - browser/
-      - [fromFile](#tools/browser/fromFile)
+      - [fromFile](#toolsbrowserfromfile)
 
 Submodules in the `tools` directory are not used by `attheme-js` and are
 intended to simplify some work you may face.
