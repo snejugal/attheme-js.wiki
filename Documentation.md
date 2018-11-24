@@ -187,7 +187,7 @@ Provides the default Blue theme's variable values.
 ## `defaultThemes/darkBlue`
 
 ```ts
-import dark from "attheme-js/lib/defaultThemes/darkBlue";
+import darkBlue from "attheme-js/lib/defaultThemes/darkBlue";
 ```
 
 Provides the default Dark Blue theme's variable values.
