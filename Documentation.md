@@ -24,6 +24,7 @@ Here's a list of submodules of `attheme-js` you can use.
   - defaultThemes/
     - [default](#defaultthemesdefault)
     - [blue](#defaultthemesblue)
+    - [darkBlue](#defaultthemesdarkblue)
     - [dark](#defaultthemesdark)
   - tools/
     - [objectToMap](#toolsobjecttomap)
@@ -182,6 +183,14 @@ import blue from "attheme-js/lib/defaultThemes/blue";
 ```
 
 Provides the default Blue theme's variable values.
+
+## `defaultThemes/darkBlue`
+
+```ts
+import dark from "attheme-js/lib/defaultThemes/darkBlue";
+```
+
+Provides the default Dark Blue theme's variable values.
 
 ## `defaultThemes/dark`
 
