@@ -19,15 +19,17 @@ so many errors related to types can be prevented during development.
 Here's a list of submodules of `attheme-js` you can use.
 
 - attheme-js/lib/
-  - [index](#attheme-js)
   - [types.d.ts](#types)
+  - [index](#attheme-js)
+  - [variables](#variables)
+  - [fallbacks](#fallbacks)
   - defaultThemes/
     - [default](#defaultthemesdefault)
-    - [blue](#defaultthemesblue)
-    - [darkBlue](#defaultthemesdarkblue)
+    - [mono](#defaultthemesmono)
     - [dark](#defaultthemesdark)
+    - [arctic](#defaultthemesarctic)
+    - [graphite](#defaultthemesgraphite)
   - tools/
-    - [objectToMap](#toolsobjecttomap)
     - [themeToObject](#toolsthemetoobject)
     - node/
       - [fromFile](#toolsnodefromfile)
@@ -44,24 +46,8 @@ Other files are not intended to be external and you should not use them.
 ### Types
 
 If you ever need to use some of interfaces `attheme-js` defines, you may import
-`attheme-js/lib/types`. Here's what it exports:
-
-```ts
-interface Color {
-  red: number;
-  green: number;
-  blue: number;
-  alpha: number;
-}
-
-type Theme = Map<string, Color>;
-
-type ColorSignature = "hex" | "int";
-
-interface AtthemeOptions {
-  defaultValues?: Theme;
-};
-```
+`attheme-js/lib/types`. It exports `Color`, `ColorSignature` and
+`VariableIterator`.
 
 ## `attheme-js`
 
@@ -69,16 +55,15 @@ interface AtthemeOptions {
 import Attheme from "attheme-js";
 ```
 
-### `new Attheme(contents?: string | null, options?: AtthemeOptions | null)`
+### `new Attheme(contents?: string | VariableIterator | null)`
 
 Constructs a new `Attheme` instance.
 
 If `contents` is a string, the constructor will parse them and add the variables
 (and wallpaper, if present) to the theme.
 
-If `options.defaultValues` is a `Map`, then all the variables from
-`options.defaultValues` will be copied to the theme. It is proccessed before
-processing `contents`.
+If `contents` is a `VariableIterator` (an iterator over `[string, Color]`),
+then its yielded values are collected to the constructed theme.
 
 ### `Attheme#getWallpaper(): string | null`
 
@@ -96,18 +81,18 @@ Returns a boolean whether the theme has a wallpaper.
 
 Deletes the wallpaper from the theme.
 
-> *Important note:* the methods above don't work `chat_wallpaper`. In .attheme
-> files, the image wallpaper is stored separately from the color value of
-> `chat_wallpaper`.
+> _Important note:_ the methods above don't work with `chat_wallpaper`.
+> In .attheme files, the image wallpaper is stored separately from the color
+> value of `chat_wallpaper`.
 
 ### `Attheme#get(variable: string): Color | null`
 
-Returns a *copy* of the value of `variable`. If it's defined in the theme, then
+Returns a _copy_ of the value of `variable`. If it's defined in the theme, then
 `null` is returned.
 
 ### `Attheme#set(variable: string, value: Color): void`
 
-Sets a *copy* of `value` as the value of `variable`.
+Sets a _copy_ of `value` as the value of `variable`.
 
 ### `Attheme#has(variable: string): boolean`
 
@@ -125,11 +110,56 @@ Returns the amount of variables defined in the theme.
 
 Returns an array of names of variables defined in the theme.
 
+### `Attheme#sort(): void`
+
+Sorts the theme's variables in place.
+
+### `Attheme#fallbackToOther(other: Attheme): void`
+
+Fallbacks this theme to another theme:
+
+- Every variable which is present in `other` but not in `this`, is copied
+  to `this`.
+- If `this` doesn't have a wallpaper, the wallpaper is copied from `other`.
+
+#### Example of `Attheme#fallbackToOther`
+
+```ts
+const other = new Attheme([
+  [`checkbox`, { red: 0, green: 0, blue: 0, alpha: 255 }],
+  [`checkboxCheck`, { red: 255, green: 0, blue: 0, alpha: 255 }],
+]);
+other.setWallpaper(`wallpaper`);
+
+const theme = new Attheme([
+  [`checkbox`, { red: 255, green: 255, blue: 255, alpha: 255 }],
+]);
+theme.fallbackToOther(other);
+
+console.log(theme.get(`checkbox`)); // { red: 255, green: 255, blue: 255, alpha: 255 }
+console.log(theme.get(`checkboxCheck`)); // { red: 255, green: 0, blue: 0, alpha: 255 }
+console.log(theme.getWallpaper()); // wallpaper
+```
+
+### `Attheme#fallbackToSelf(fallbackMap: Map<string, string>): void`
+
+Fallbacks variables to other existing variables according to the map.
+
+#### Example of `Attheme#fallbackToSelf`
+
+```ts
+const theme = new Attheme([[`foo`, { red: 0, green: 0, blue: 0, alpha: 0 }]]);
+theme.fallbackToSelf(new Map([[`bar`, `foo`], [`spam`, `eggs`]]));
+
+console.log(theme.get(`bar`)); // { red: 0, green: 0, blue: 0, alpha: 0 }
+console.log(theme.get(`spam`)); // null
+```
+
 ### `Attheme#@@iterator()`
 
-This is a generator that yields all the theme's variable, with the type
+This is a generator that yields all the theme's variables as a tuple
 `[string, Color]`. The first element in the tuple is the variable name and the
-second one is a *copy* of the value of the variable.
+second one is a _copy_ of the value of the variable.
 
 #### Examples of `Attheme#@@iterator()`
 
@@ -154,7 +184,7 @@ console.log(variabliesCopy.entries().next()); // [variable name, its value]
 
 ### `Attheme#toString(colorSignature: ColorSignature = "int"): string`
 
-Serializes the theme to the .attheme type.
+Serializes the theme.
 
 #### Examples of `Attheme#toString`
 
@@ -168,29 +198,39 @@ const theme = new Attheme(/* ... */);
 fs.writeFile(`theme.attheme`, theme.toString(`hex`)); // Uses HEX
 ```
 
+## `variables`
+
+```ts
+import VARIABLES from "attheme-js/lib/variables";
+```
+
+A list of all variable names.
+
+## `fallbacks`
+
+```ts
+import FALLBACKS from "attheme-js/lib/fallbacks";
+```
+
+A fallback map used by Telegram.
+
 ## `defaultThemes/default`
 
 ```ts
-import defaultValues from "attheme-js/lib/defaultThemes/default";
+import defaultTheme from "attheme-js/lib/defaultThemes/default";
 ```
 
-Provides the default theme's variable values.
+A function that generates the default theme. Note that it does not have all
+variables, use the `VARIABLES` constant from the [`variables`] file.
 
-## `defaultThemes/blue`
+## `defaultThemes/mono`
 
 ```ts
-import blue from "attheme-js/lib/defaultThemes/blue";
+import mono from "attheme-js/lib/defaultThemes/mono";
 ```
 
-Provides the default Blue theme's variable values.
-
-## `defaultThemes/darkBlue`
-
-```ts
-import darkBlue from "attheme-js/lib/defaultThemes/darkBlue";
-```
-
-Provides the default Dark Blue theme's variable values.
+A function that generates a Mono theme with the accent color provided as the
+first argument.
 
 ## `defaultThemes/dark`
 
@@ -198,35 +238,27 @@ Provides the default Dark Blue theme's variable values.
 import dark from "attheme-js/lib/defaultThemes/dark";
 ```
 
-Provides the default Dark theme's variable values.
+A function that generates a Dark theme with the accent color provided as the
+first argument.
 
-## `tools/objectToMap`
-
-```ts
-import objectToMap from "attheme-js/lib/tools/objectToMap";
-```
-
-### `objectToMap(object: object): Map<string, any>`
-
-Convert an object to a `Map`. This is useful for using old themes with the
-`options.defaultValues` parameter of `new Attheme()`.
-
-#### Example of `objectToMap`
+## `defaultThemes/arctic`
 
 ```ts
-const object = {
-  divider: {
-    red: 100,
-    green: 100,
-    blue: 100,
-    alpha: 100,
-  },
-};
-
-const theme = new Attheme(null, {
-  defaultValues: objectToMap(object),
-})
+import arctic from "attheme-js/lib/defaultThemes/arctic";
 ```
+
+A function that generates an Arctic theme with the accent color provided as the
+first arguments.
+
+## `defaultThemes/graphite`
+
+```ts
+import graphite from "attheme-js/lib/defaultThemes/graphite";
+```
+
+A function that generates the Graphite theme. Note that this theme is only
+available in debug builds, so, if the theme is removed never reaching
+production builds, this file may be removed without a major version bump.
 
 ## `tools/themeToObject`
 
@@ -261,13 +293,11 @@ await toTDesktopTheme(oldTheme); // Does something like this exist?
 import fromFile from "attheme-js/lib/tools/node/fromFile";
 ```
 
-### `fromFile(path: string, options?: AtthemeOptions): Promise<Attheme>`
+### `fromFile(path: string): Promise<Attheme>`
 
-Asynchroniously reads the theme from the file  at `path`. Note that the path is
+Asynchroniously reads the theme from the file at `path`. Note that the path is
 given to `fs.readFile` as it is, which reads the file relatively to
 `process.cwd()`.
-
-The `options` parameter is passed to `new Attheme` directly.
 
 This function will read the theme at the given path correctly so the wallpaper
 won't spoil.
@@ -277,10 +307,9 @@ won't spoil.
 ```ts
 const themePath = process.argv[2];
 
-fromFile(themePath)
-  .then((theme) => {
-    // ...
-  });
+fromFile(themePath).then(theme => {
+  // ...
+});
 ```
 
 ## `tools/node/toFile`
@@ -297,11 +326,12 @@ Asynchronously writes the theme to the file at `path`.
 
 ```ts
 const theme = new Attheme(null, {
-  defaultValues,
+  defaultValues
 });
 
-toFile(theme, `The best most coolest theme.attheme`)
-  .then(() => console.log(`Saved the theme!`));
+toFile(theme, `The best most coolest theme.attheme`).then(() =>
+  console.log(`Saved the theme!`);
+);
 ```
 
 ## `tools/browser/fromFile`
@@ -310,10 +340,10 @@ toFile(theme, `The best most coolest theme.attheme`)
 import fromFile from "attheme-js/lib/tools/browser/fromFile";
 ```
 
-### `fromFile(file: File, options?: AtthemeOptions): Promise<Attheme>`
+### `fromFile(file: File): Promise<Attheme>`
 
 Reads the theme from the file opened by the user, e.g. via `<input type="file">`
-or Drag'n'Drop. The `options` parameter is passed to `new Attheme` directly.
+or Drag'n'Drop.
 
 This function will read the theme at the given path correctly so the wallpaper
 won't spoil, which is a common mistake.
