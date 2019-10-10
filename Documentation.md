@@ -1,19 +1,3 @@
-## Introduction
-
-`attheme-js@2.0.0`'s API was designed to prevent any invalid themes. With this
-in mind, it checks everything that methods receive, and throws if any parameter
-is invalid. For instance, it checks that colors have `red`, `green`, `blue` and
-`alpha`, and that they have only those channels. It also checks that that the
-values are integers and that they're in the range [0, 255].
-
-Also, `attheme-js` copies all color values before setting them in the theme or
-returning from the theme. It is also in terms of preventing invalid themes. One
-might, for example, set a valid value for a variable and then change it to an
-invalid one, but `attheme-js` won't have the invalid value.
-
-`attheme-js` was rewritten in TypeScript and the declaration files are provided,
-so many errors related to types can be prevented during development.
-
 ## Module structure
 
 Here's a list of submodules of `attheme-js` you can use.
